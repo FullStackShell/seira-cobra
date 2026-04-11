@@ -1,4 +1,7 @@
 {
+  "name": "seira-cobra",
+  "prefix": ["pflag", "cobra"],
+  "shell": "bash",
   "type": "library",
   "entrypoint": "main.sh"
 }

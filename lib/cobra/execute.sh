@@ -142,7 +142,7 @@ Command::execute() {
 
     # Merge flags and parse
     local merged_var="_cobra_merged_${self}"
-    FlagSet::new "${merged_var}" "${_PFLAG_CONTINUE_ON_ERROR}"
+    FlagSet::new "${merged_var}" "${_SEIRA_PFLAG_CONTINUE_ON_ERROR}"
     local merged_id="${_SEIRA_OOP["varname:${merged_var}"]}"
     cobra::_merge_flags "${target}" "${merged_id}"
     ${merged_var}::parse "${_cobra_remaining_args[@]}" 2>/dev/null

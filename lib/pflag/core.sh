@@ -5,15 +5,15 @@
 declare -gA _SEIRA_PFLAG=()
 
 # Error handling modes
-declare -gi _PFLAG_CONTINUE_ON_ERROR=0
-declare -gi _PFLAG_EXIT_ON_ERROR=1
+declare -gi _SEIRA_PFLAG_CONTINUE_ON_ERROR=0
+declare -gi _SEIRA_PFLAG_EXIT_ON_ERROR=1
 
 # FlagSet class (data stored in _SEIRA_PFLAG, not OOP members)
 oop::class FlagSet
 
 FlagSet::__init__() {
     local self="$1"; shift
-    local error_handling="${1:-${_PFLAG_EXIT_ON_ERROR}}"
+    local error_handling="${1:-${_SEIRA_PFLAG_EXIT_ON_ERROR}}"
 
     _SEIRA_PFLAG["flagset:${self}"]=1
     _SEIRA_PFLAG["flags:${self}"]=""

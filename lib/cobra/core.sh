@@ -24,6 +24,6 @@ Command::__init__() {
     _SEIRA_COBRA["cmd:${self}:aliases"]=""
 
     # Create flagsets for this command
-    FlagSet::new "${self}__flags" "${_PFLAG_CONTINUE_ON_ERROR}"
-    FlagSet::new "${self}__pflags" "${_PFLAG_CONTINUE_ON_ERROR}"
+    FlagSet::new "${self}__flags" "${_SEIRA_PFLAG_CONTINUE_ON_ERROR}"
+    FlagSet::new "${self}__pflags" "${_SEIRA_PFLAG_CONTINUE_ON_ERROR}"
 }

@@ -122,7 +122,7 @@ FlagSet::parse() {
 
             if ((resolve_rc == 1)); then
                 echo "pflag: unknown flag --${flag_name}" >&2
-                if [[ "${_SEIRA_PFLAG["error_handling:${self}"]}" == "${_PFLAG_EXIT_ON_ERROR}" ]]; then
+                if [[ "${_SEIRA_PFLAG["error_handling:${self}"]}" == "${_SEIRA_PFLAG_EXIT_ON_ERROR}" ]]; then
                     exit 1
                 fi
                 return 1
