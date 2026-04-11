@@ -5,48 +5,11 @@ set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/../main.sh"
+source "${SCRIPT_DIR}/../../seira-testkit/testkit.sh"
 
-_test_count=0
-_test_pass=0
-_test_fail=0
-
-assert_eq() {
-    local expected="$1" actual="$2" msg="${3:-}"
-    ((_test_count++)) || true
-    if [[ "${expected}" == "${actual}" ]]; then
-        ((_test_pass++)) || true
-        echo "  PASS: ${msg}"
-    else
-        ((_test_fail++)) || true
-        echo "  FAIL: ${msg}"
-        echo "    expected: '${expected}'"
-        echo "    actual:   '${actual}'"
-    fi
-}
-
-assert_ok() {
-    local exit_code="$1" msg="${2:-}"
-    ((_test_count++)) || true
-    if [[ "${exit_code}" -eq 0 ]]; then
-        ((_test_pass++)) || true
-        echo "  PASS: ${msg}"
-    else
-        ((_test_fail++)) || true
-        echo "  FAIL: ${msg} (exit code: ${exit_code})"
-    fi
-}
-
-assert_fail() {
-    local exit_code="$1" msg="${2:-}"
-    ((_test_count++)) || true
-    if [[ "${exit_code}" -ne 0 ]]; then
-        ((_test_pass++)) || true
-        echo "  PASS: ${msg}"
-    else
-        ((_test_fail++)) || true
-        echo "  FAIL: ${msg} (expected failure but got success)"
-    fi
-}
+assert_eq() { testkit_assert_eq "$@"; }
+assert_ok() { testkit_assert_ok "$@"; }
+assert_fail() { testkit_assert_fail "$@"; }
 
 # ============================================================
 echo "=== Test: FlagSet::new ==="
@@ -290,8 +253,4 @@ t_def::get "port" val; assert_eq "8080" "${val}" "int default"
 t_def::get "tls" val; assert_eq "true" "${val}" "bool default"
 
 # ============================================================
-echo ""
-echo "Results: ${_test_pass}/${_test_count} passed, ${_test_fail} failed"
-if [[ "${_test_fail}" -gt 0 ]]; then
-    exit 1
-fi
+testkit_summary || exit 1
